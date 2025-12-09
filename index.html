@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة حب</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            overflow: hidden;
+            position: relative;
+            background: radial-gradient(ellipse at top, #1e1b4b 0%, #312e81 30%, #4c1d95 60%, #581c87 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .gradient-overlay {
+            position: absolute;
+            inset: 0;
+            opacity: 0.3;
+            animation: gradientMove 10s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background: radial-gradient(circle at 20% 50%, #fbbf24 0%, transparent 50%); }
+            33% { background: radial-gradient(circle at 80% 50%, #ec4899 0%, transparent 50%); }
+            66% { background: radial-gradient(circle at 50% 80%, #8b5cf6 0%, transparent 50%); }
+            100% { background: radial-gradient(circle at 20% 50%, #fbbf24 0%, transparent 50%); }
+        }
+
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            color: #fbbf24;
+            font-size: 1rem;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { opacity: 0; transform: scale(0) translate(0, 0) rotate(0deg); }
+            50% { opacity: 0.8; transform: scale(1) translate(var(--tx), var(--ty)) rotate(180deg); }
+            100% { opacity: 0; transform: scale(0) translate(calc(var(--tx) * 2), calc(var(--ty) * 2)) rotate(360deg); }
+        }
+
+        .star {
+            position: absolute;
+            color: #fde047;
+            font-size: 1.5rem;
+            animation: twinkle 5s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.5) rotate(180deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 42rem;
+        }
+
+        .instruction {
+            text-align: center;
+            margin-bottom: 3rem;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .instruction.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .instruction-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b, #fbbf24);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 3s linear infinite;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .pointer {
+            font-size: 2.5rem;
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        .envelope-wrapper:active {
+            transform: scale(0.97);
+        }
+
+        .glow {
+            position: absolute;
+            inset: -1rem;
+            border-radius: 1.5rem;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b, #dc2626, #be185d);
+            opacity: 0.5;
+            filter: blur(2rem);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        .envelope {
+            position: relative;
+            width: 28rem;
+            height: 18rem;
+            border-radius: 1.5rem;
+            background: linear-gradient(135deg, #7c2d12 0%, #991b1b 50%, #7f1d1d 100%);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.1);
+            overflow: visible;
+        }
+
+        @media (max-width: 640px) {
+            .envelope {
+                width: 24rem;
+                height: 16rem;
+            }
+        }
+
+        .pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.1) 20px, rgba(255,255,255,0.1) 40px);
+        }
+
+        .border {
+            position: absolute;
+            inset: 0;
+            border-radius: 1.5rem;
+            padding: 3px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b, #fbbf24);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .seal {
+            position: absolute;
+            bottom: -2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+            transition: all 0.5s;
+            animation: sealFloat 2s ease-in-out infinite;
+        }
+
+        .seal.hidden {
+            transform: translateX(-50%) scale(0) rotate(360deg);
+            opacity: 0;
+        }
+
+        @keyframes sealFloat {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(0deg); }
+            25% { transform: translateX(-50%) scale(1.1) rotate(5deg); }
+            75% { transform: translateX(-50%) scale(1.1) rotate(-5deg); }
+        }
+
+        .seal-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fbbf24 0%, transparent 70%);
+            transform: scale(1.8);
+            filter: blur(1rem);
+        }
+
+        .seal-circle {
+            position: relative;
+            width: 5rem;
+            height: 5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.6), inset 0 1px 0 rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .seal-heart {
+            font-size: 2.25rem;
+            color: #7f1d1d;
+        }
+
+        .letter {
+            position: absolute;
+            inset: 1.5rem;
+            top: 3rem;
+            z-index: 40;
+            transform: translateY(0) scale(0.8);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .letter.open {
+            transform: translateY(-13.75rem) scale(1);
+            opacity: 1;
+        }
+
+        .letter-content {
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(251, 191, 36, 0.3) inset;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 640px) {
+            .letter-content {
+                padding: 2rem;
+            }
+        }
+
+        .corner {
+            position: absolute;
+            width: 5rem;
+            height: 5rem;
+            border-color: #fbbf24;
+            border-style: solid;
+        }
+
+        .corner-tl { top: 0; left: 0; border-width: 4px 0 0 4px; border-radius: 1.5rem 0 0 0; }
+        .corner-tr { top: 0; right: 0; border-width: 4px 4px 0 0; border-radius: 0 1.5rem 0 0; }
+        .corner-bl { bottom: 0; left: 0; border-width: 0 0 4px 4px; border-radius: 0 0 0 1.5rem; }
+        .corner-br { bottom: 0; right: 0; border-width: 0 4px 4px 0; border-radius: 0 0 1.5rem 0; }
+
+        .text-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .text-line {
+            opacity: 0;
+            transform: scale(0.8);
+            animation: fadeInScale 0.5s forwards;
+        }
+
+        .text-line:nth-child(1) { animation-delay: 0.9s; }
+        .text-line:nth-child(2) { animation-delay: 1.1s; }
+        .text-line:nth-child(3) { animation-delay: 1.3s; }
+        .text-line:nth-child(4) { animation-delay: 1.5s; }
+        .text-line:nth-child(5) { animation-delay: 1.7s; }
+
+        @keyframes fadeInScale {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .main-text {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #991b1b;
+            line-height: 1.75;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            margin-bottom: 1.25rem;
+        }
+
+        @media (max-width: 640px) {
+            .main-text { font-size: 1.5rem; }
+        }
+
+        .sub-text {
+            font-size: 1.5rem;
+            color: #b91c1c;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+        }
+
+        @media (max-width: 640px) {
+            .sub-text { font-size: 1.25rem; }
+        }
+
+        .english-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-style: italic;
+            color: #b45309;
+            padding: 0.75rem 0;
+            margin-bottom: 1.25rem;
+        }
+
+        @media (max-width: 640px) {
+            .english-text { font-size: 1.25rem; }
+        }
+
+        .final-text {
+            font-size: 2.25rem;
+            font-weight: bold;
+            color: #991b1b;
+            padding-top: 0.5rem;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @media (max-width: 640px) {
+            .final-text { font-size: 1.875rem; }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(220, 38, 38, 0.5); }
+            50% { text-shadow: 0 0 30px rgba(220, 38, 38, 0.8); }
+        }
+
+        .hearts-row {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            padding-top: 1rem;
+            opacity: 0;
+            animation: fadeInScale 0.5s forwards 1.9s;
+        }
+
+        .heart-icon {
+            font-size: 1.5rem;
+            color: #ef4444;
+            animation: heartBounce 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+        }
+
+        .heart-icon:nth-child(1) { animation-delay: 0s; }
+        .heart-icon:nth-child(2) { animation-delay: 0.15s; }
+        .heart-icon:nth-child(3) { animation-delay: 0.3s; }
+        .heart-icon:nth-child(4) { animation-delay: 0.45s; }
+        .heart-icon:nth-child(5) { animation-delay: 0.6s; }
+        .heart-icon:nth-child(6) { animation-delay: 0.75s; }
+        .heart-icon:nth-child(7) { animation-delay: 0.9s; }
+
+        @keyframes heartBounce {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+            50% { transform: translateY(-8px) scale(1.3) rotate(10deg); }
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #fbbf24;
+            font-size: 1rem;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.5) rotate(180deg); }
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 28rem;
+            height: 10rem;
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            background: linear-gradient(180deg, #991b1b 0%, #7c2d12 100%);
+            transform-origin: top center;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 640px) {
+            .flap {
+                width: 24rem;
+                height: 9rem;
+            }
+        }
+
+        .flap.open {
+            transform: rotateX(180deg);
+        }
+
+        .flap-edge {
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            background: linear-gradient(180deg, transparent 0%, transparent 95%, #fbbf24 95%, #fbbf24 100%);
+        }
+
+        .close-instruction {
+            text-align: center;
+            color: #fcd34d;
+            margin-top: 4rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+        }
+
+        .close-instruction.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-overlay"></div>
+    
+    <div class="particles" id="particles"></div>
+    
+    <div id="stars"></div>
+
+    <div class="container">
+        <div class="instruction" id="instruction">
+            <p class="instruction-text">💌 اضغط على الظرف لفتح الهدية 💌</p>
+            <div class="pointer">👇</div>
+        </div>
+
+        <div class="envelope-wrapper" onclick="toggleEnvelope()">
+            <div class="glow"></div>
+            
+            <div class="envelope">
+                <div class="pattern"></div>
+                <div class="border"></div>
+                
+                <div class="seal" id="seal">
+                    <div class="seal-glow"></div>
+                    <div class="seal-circle">
+                        <span class="seal-heart">❤️</span>
+                    </div>
+                </div>
+
+                <div class="letter" id="letter">
+                    <div class="letter-content">
+                        <div class="corner corner-tl"></div>
+                        <div class="corner corner-tr"></div>
+                        <div class="corner corner-bl"></div>
+                        <div class="corner corner-br"></div>
+                        
+                        <div class="text-content">
+                            <div class="text-line">
+                                <p class="main-text">احبككك يادنيتيي ودنيايي</p>
+                            </div>
+                            
+                            <div class="text-line">
+                                <p class="sub-text">ربي لايحرمني منك ومن وجودك</p>
+                            </div>
+                            
+                            <div class="text-line">
+                                <p class="english-text">I really love you</p>
+                            </div>
+                            
+                            <div class="text-line">
+                                <p class="sub-text">حافظ على روحك الحلوه تماممم؟</p>
+                            </div>
+                            
+                            <div class="text-line">
+                                <p class="final-text">احبككككككككككككككككك 💗</p>
+                            </div>
+                            
+                            <div class="hearts-row">
+                                <span class="heart-icon">❤️</span>
+                                <span class="heart-icon">❤️</span>
+                                <span class="heart-icon">❤️</span>
+                                <span class="heart-icon">❤️</span>
+                                <span class="heart-icon">❤️</span>
+                                <span class="heart-icon">❤️</span>
+                                <span class="heart-icon">❤️</span>
+                            </div>
+                        </div>
+
+                        <div id="letterSparkles"></div>
+                    </div>
+                </div>
+
+                <div class="flap" id="flap">
+                    <div class="flap-edge"></div>
+                </div>
+            </div>
+        </div>
+
+        <p class="close-instruction" id="closeInstruction">
+            ✨ اضغط مرة ثانية لإغلاق الرسالة ✨
+        </p>
+    </div>
+
+    <script>
+        let isOpen = false;
+
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const icons = ['⭐', '✨', '❤️'];
+            particle.textContent = icons[i % 3];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.setProperty('--tx', (Math.random() - 0.5) * 100 + 'px');
+            particle.style.setProperty('--ty', (Math.random() - 0.5) * 100 + 'px');
+            particle.style.animationDelay = Math.random() * 3 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Create decorative stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 8; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.textContent = '✨';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            star.style.animationDuration = (3 + Math.random() * 2) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Create sparkles on letter
+        const letterSparklesContainer = document.getElementById('letterSparkles');
+        for (let i = 0; i < 6; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.textContent = '✨';
+            sparkle.style.top = (20 + Math.random() * 60) + '%';
+            sparkle.style.left = (10 + Math.random() * 80) + '%';
+            sparkle.style.animationDelay = (i * 0.4 + 2) + 's';
+            letterSparklesContainer.appendChild(sparkle);
+        }
+
+        function toggleEnvelope() {
+            isOpen = !isOpen;
+            
+            const seal = document.getElementById('seal');
+            const letter = document.getElementById('letter');
+            const flap = document.getElementById('flap');
+            const instruction = document.getElementById('instruction');
+            const closeInstruction = document.getElementById('closeInstruction');
+
+            if (isOpen) {
+                seal.classList.add('hidden');
+                setTimeout(() => {
+                    flap.classList.add('open');
+                }, 100);
+                setTimeout(() => {
+                    letter.classList.add('open');
+                }, 500);
+                instruction.classList.add('hidden');
+                setTimeout(() => {
+                    closeInstruction.classList.add('show');
+                }, 2000);
+            } else {
+                letter.classList.remove('open');
+                setTimeout(() => {
+                    flap.classList.remove('open');
+                }, 300);
+                setTimeout(() => {
+                    seal.classList.remove('hidden');
+                }, 800);
+                closeInstruction.classList.remove('show');
+                instruction.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
